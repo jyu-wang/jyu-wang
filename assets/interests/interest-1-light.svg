@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="54" viewBox="0 0 260 54" role="img" aria-label="Edge AI &amp; Efficient Inference">
+  <rect x="0.5" y="0.5" width="259" height="53" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="14" y="0" width="44" height="2.5" rx="1.2" fill="#0284c7"/>
+  <rect x="11" y="11" width="32" height="32" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <svg x="17" y="17" width="20" height="20" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="#0284c7" stroke-width="1.7"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#0284c7"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <text x="52" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Edge AI &amp; Efficient Inference</text>
+  <text x="52" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748b">Quantization · NPU</text>
+</svg>

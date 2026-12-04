@@ -1,0 +1,62 @@
+name: Update Public Activity Stats
+
+on:
+  schedule:
+    # Run daily at 02:15 UTC (offset from snake workflow)
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/profile.json"
+      - "scripts/generate-activity.mjs"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-activity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Read active scheme from data/profile.json
+        id: cfg
+        run: |
+          SCHEME=$(node -e 'console.log(require("./data/profile.json").scheme || "minimal-tech")')
+          echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
+
+      - name: Generate public activity SVGs (public repos & commits only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/generate-activity.mjs --out /tmp/activity-out --scheme "${{ steps.cfg.outputs.scheme }}" --user "${{ github.repository_owner }}"
+
+      - name: Publish activity SVGs to output branch (preserving snake SVGs)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output >/dev/null 2>&1; then
+            git clone --branch output --single-branch "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/output-branch
+          else
+            git init /tmp/output-branch
+            git -C /tmp/output-branch checkout --orphan output
+          fi
+
+          cp /tmp/activity-out/activity-dark.svg /tmp/activity-out/activity-light.svg /tmp/output-branch/
+          cd /tmp/output-branch
+          git add activity-dark.svg activity-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update public activity summary SVGs"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:output
+          fi
