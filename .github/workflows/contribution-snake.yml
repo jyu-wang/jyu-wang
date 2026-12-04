@@ -12,12 +12,18 @@ on:
       - ".github/workflows/contribution-snake.yml"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: output-branch-publish
+  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Generate contribution snake SVGs
         uses: Platane/snk/svg-only@v3
@@ -29,25 +35,48 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publish snake SVGs to output branch (preserving other generated assets)
+      - name: Validate generated SVGs before touching output branch (failure fallback)
         run: |
+          for f in dist/github-snake-light.svg dist/github-snake-dark.svg; do
+            test -s "$f"
+            size=$(wc -c < "$f")
+            echo "$f -> $size bytes"
+            test "$size" -gt 1000
+            grep -q "<svg" "$f"
+            grep -q "</svg>" "$f"
+          done
+
+      - name: Publish snake SVGs to output branch (race-safe & preserving fallback)
+        env:
+          GH_REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           mkdir -p /tmp/snk-out
           cp dist/github-snake-light.svg dist/github-snake-dark.svg /tmp/snk-out/
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if git ls-remote --exit-code --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output >/dev/null 2>&1; then
-            git clone --branch output --single-branch "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/output-branch
+          if git ls-remote --exit-code --heads "$GH_REPO_URL" output >/dev/null 2>&1; then
+            git clone --branch output --single-branch "$GH_REPO_URL" /tmp/output-branch
           else
             git init /tmp/output-branch
             git -C /tmp/output-branch checkout --orphan output
           fi
 
-          cp /tmp/snk-out/github-snake-light.svg /tmp/snk-out/github-snake-dark.svg /tmp/output-branch/
           cd /tmp/output-branch
+          cp /tmp/snk-out/github-snake-light.svg /tmp/snk-out/github-snake-dark.svg .
           git add github-snake-light.svg github-snake-dark.svg
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update contribution snake SVGs"
-            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:output
+          if git diff --cached --quiet; then
+            echo "No changes to snake SVGs; output branch left untouched."
+            exit 0
           fi
+
+          git commit -m "chore: update contribution snake SVGs"
+          for attempt in 1 2 3; do
+            if git push "$GH_REPO_URL" HEAD:output; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed, fetching & rebasing..."
+            git fetch "$GH_REPO_URL" output && git rebase FETCH_HEAD || true
+          done
+          exit 1

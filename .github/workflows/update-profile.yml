@@ -1,25 +1,30 @@
-name: Update Public Activity Stats
+name: Verify Profile Assets & Seed Fallback
 
 on:
-  schedule:
-    # Run daily at 02:15 UTC (offset from snake workflow)
-    - cron: "15 2 * * *"
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - "data/profile.json"
-      - "scripts/generate-activity.mjs"
+      - "scripts/generate-profile.mjs"
+      - "README.md"
+      - "assets/**"
       - ".github/workflows/update-profile.yml"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: output-branch-publish
+  cancel-in-progress: false
 
 jobs:
-  update-activity:
+  verify-and-seed:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,34 +34,40 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Read active scheme from data/profile.json
-        id: cfg
-        run: |
-          SCHEME=$(node -e 'console.log(require("./data/profile.json").scheme || "minimal-tech")')
-          echo "scheme=$SCHEME" >> "$GITHUB_OUTPUT"
+      - name: Verify README & static SVGs match data/profile.json and SVG security rules
+        run: node scripts/generate-profile.mjs --live --check
 
-      - name: Generate public activity SVGs (public repos & commits only)
+      - name: Seed output branch fallback only if missing valid snake SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          node scripts/generate-activity.mjs --out /tmp/activity-out --scheme "${{ steps.cfg.outputs.scheme }}" --user "${{ github.repository_owner }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Publish activity SVGs to output branch (preserving snake SVGs)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if git ls-remote --exit-code --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output >/dev/null 2>&1; then
-            git clone --branch output --single-branch "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/output-branch
+          if git ls-remote --exit-code --heads "$GH_REPO_URL" output >/dev/null 2>&1; then
+            git clone --branch output --single-branch "$GH_REPO_URL" /tmp/output-branch
           else
             git init /tmp/output-branch
             git -C /tmp/output-branch checkout --orphan output
           fi
 
-          cp /tmp/activity-out/activity-dark.svg /tmp/activity-out/activity-light.svg /tmp/output-branch/
           cd /tmp/output-branch
-          git add activity-dark.svg activity-light.svg
+          needs_seed=0
+          for f in github-snake-dark.svg github-snake-light.svg; do
+            if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
+              needs_seed=1
+            fi
+          done
+
+          if [ "$needs_seed" -eq 0 ]; then
+            echo "output branch already contains valid snake SVGs; leaving untouched."
+            exit 0
+          fi
+
+          cp "${GITHUB_WORKSPACE}/assets/generated/github-snake-dark.svg" .
+          cp "${GITHUB_WORKSPACE}/assets/generated/github-snake-light.svg" .
+          git add github-snake-dark.svg github-snake-light.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update public activity summary SVGs"
-            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:output
+            git commit -m "chore: seed fallback contribution snake SVGs"
+            git push "$GH_REPO_URL" HEAD:output
           fi

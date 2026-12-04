@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="54" viewBox="0 0 260 54" role="img" aria-label="Hardware–Software Co-Design">
-  <rect x="0.5" y="0.5" width="259" height="53" rx="12" fill="#111625" stroke="#252e4a" stroke-width="1.2"/>
-  <rect x="14" y="0" width="44" height="2.5" rx="1.2" fill="#6bb8ec"/>
-  <rect x="11" y="11" width="32" height="32" rx="8" fill="#1b2142" stroke="#434c91" stroke-width="1"/>
-  <svg x="17" y="17" width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="#6bb8ec" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="#6bb8ec" stroke-width="1.7"/><path d="M11 7.5h4.5a1.5 1.5 0 0 1 1.5 1.5V13M13 16.5H8.5A1.5 1.5 0 0 1 7 15v-4" fill="none" stroke="#6bb8ec" stroke-width="1.6" stroke-linecap="round"/></svg>
-  <text x="52" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f8fafc">Hardware–Software Co-Design</text>
-  <text x="52" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#7c8aa6">FPGA–ARM · PCIe</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="54" viewBox="0 0 402 54" role="img" aria-label="Hardware–Software Co-Design">
+  <rect x="0.5" y="0.5" width="401" height="53" rx="12" fill="#111625" stroke="#252e4a" stroke-width="1.2"/>
+  <rect x="16" y="0" width="52" height="2.5" rx="1.2" fill="#6bb8ec"/>
+  <rect x="13" y="10" width="34" height="34" rx="9" fill="#1b2142" stroke="#434c91" stroke-width="1"/>
+  <svg x="20" y="17" width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="#6bb8ec" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="#6bb8ec" stroke-width="1.7"/><path d="M11 7.5h4.5a1.5 1.5 0 0 1 1.5 1.5V13M13 16.5H8.5A1.5 1.5 0 0 1 7 15v-4" fill="none" stroke="#6bb8ec" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <text x="58" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="750" fill="#f8fafc">Hardware–Software Co-Design</text>
+  <text x="58" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#8896b3">FPGA–ARM · PCIe</text>
 </svg>
