@@ -1,46 +1,40 @@
-### Jingyu Wang (王景钰)
+# Jingyu Wang (王景钰)
 
-Undergraduate Researcher in IoT Engineering · **Harbin University of Science and Technology** *(Expected 2028)*  
-Focusing on **Computer Vision**, **Edge Intelligence**, and **Hardware–Software Co-Design**.
+I’m an Internet of Things Engineering undergraduate at **Harbin University of Science and Technology**, part of the 2024 cohort and expecting to graduate in 2028.
 
-**Homepage:** `jyu-wang.github.io` · **Email:** `2404030111@stu.hrbust.edu.cn` · *Seeking Fall 2027 Master's / Ph.D. Opportunities*
+I’m interested in how AI models run on resource-constrained devices. My projects take me between embedded systems, computer vision, and hardware–software co-design.
 
----
+[Academic homepage](https://jyu-wang.github.io/) · [3D Playground](https://jyu-wang.github.io/interactive/) · [jingyuWang2026@outlook.com](mailto:jingyuWang2026@outlook.com)
 
-#### Research Focus
+## Research interests
 
-I work across the boundary between **visual perception algorithms** and **heterogeneous edge deployment**—bridging model design with real-world latency, quantization, and hardware constraints:
+- Edge AI & Efficient Inference
+- Embedded & Intelligent Systems
+- Hardware–Software Co-Design
+- Computer Vision & Visual Perception
 
-* **Edge Visual Perception & Multi-Task Learning** — Real-time joint object detection and semantic segmentation, INT8 quantization, and RK3566 NPU + FPGA co-execution for ADAS scenarios *(manuscript under review at CSCWD 2027)*.
-* **Weakly Supervised Video Understanding** — CLIP-guided temporal modeling, MIL aggregation, and anomaly ranking for Weakly Supervised Video Anomaly Detection (WS-VAD) on UCF-Crime and XD-Violence.
-* **Embedded AI & Multimodal IoT Systems** — End-to-end architecture integrating MCU/edge sensing, real-time scheduling, and LLM/MCP agent workflows.
+## Selected open-source repositories
 
----
+| Repository | What it contains |
+| --- | --- |
+| [jyu-wang.github.io](https://github.com/jyu-wang/jyu-wang.github.io) | My bilingual academic homepage and 3D Playground. |
+| [four-stream-polling-research](https://github.com/jyu-wang/four-stream-polling-research) | Scheduling and replay experiments for four video streams sharing an RK3566 NPU. |
+| [huishu-eldercare](https://github.com/jyu-wang/huishu-eldercare) | A public version of the HuiShu home eldercare system, with a Raspberry Pi hub and ESP32 devices. |
+| [xiaozhi-esp32-eldercare-assistant](https://github.com/jyu-wang/xiaozhi-esp32-eldercare-assistant) | An ESP32-S3 voice assistant extension for home eldercare, with local sensing and device control. |
+| [office-ai-switch](https://github.com/jyu-wang/office-ai-switch) | Windows tools for switching API gateways in Claude for Microsoft Office. |
 
-#### Selected Open-Source Repositories
+## Selected honors
 
-| Repository | Description | Stack |
-| :--- | :--- | :--- |
-| **[jyu-wang.github.io](https://github.com/jyu-wang/jyu-wang.github.io)** | Personal academic & engineering homepage | Web · Static Site |
-| **[four-stream-polling-research](https://github.com/jyu-wang/four-stream-polling-research)** | Reproducible four-stream video polling and RK3566 edge inference scheduling experiments | Python · RK3566 · Edge AI |
-| **[huishu-eldercare](https://github.com/jyu-wang/huishu-eldercare)** | *HuiShu*: Multimodal smart elderly care & home IoT ecosystem *(2× National 1st Prize)* | C++ · ESP32 · MQTT · LLM/MCP |
-| **[xiaozhi-esp32-eldercare-assistant](https://github.com/jyu-wang/xiaozhi-esp32-eldercare-assistant)** | Edge voice interaction assistant for elderly care built on ESP32 | Python · ESP32 · Embedded AI |
-| **[office-ai-switch](https://github.com/jyu-wang/office-ai-switch)** | Lightweight gateway switcher for Office AI add-ins and Anthropic-compatible APIs | Python · FastAPI · Cloudflare |
+### National
 
----
+- **2026** · National Undergraduate IoT Design Contest · National Final · **National First Prize**
+- **2026** · 28th China Robot and Artificial Intelligence Competition · Smart Appliance Innovation · **National First Prize**
+- **2026** · 28th China Robot and Artificial Intelligence Competition · AI Innovation · **National First Prize**
+- **2026** · 9th National College Student Embedded Chip and System Design Competition · FPGA Innovation Design · **National Second Prize**
+- **2026** · China Undergraduate Mathematical Contest in Modeling (CUMCM) · Undergraduate Division · **National Second Prize**
 
-#### Technical Stack
+### Provincial
 
-* **Vision & Deep Learning:** `PyTorch` · `YOLO` · `CLIP` · `ONNX` · `INT8 Quantization` · `Multi-Task Perception`
-* **Edge & Hardware Co-Design:** `RK3566 / RKNN` · `FPGA` · `PCIe` · `ESP32` · `STM32` · `Linux` · `C / C++`
-* **Systems & Tooling:** `Python` · `FastAPI` · `React / TypeScript` · `MQTT` · `Docker` · `MCP`
-
----
-
-#### Selected Honors
-
-* **2026** — National Second Prize, China Undergraduate Mathematical Contest in Modeling (CUMCM)
-* **2026** — National Second Prize, National Embedded Chip & System Design Competition *(FPGA Innovation Track)*
-* **2025** — National First Prize, National University IoT Design Competition
-* **2025** — National First Prize, China Robotics and Artificial Intelligence Competition *(Smart Home Track)*
-* **2025** — National First Prize, Artificial Intelligence Innovation Competition
+- **2026** · 12th National Undergraduate Statistical Modeling Competition · Undergraduate Division · **Heilongjiang Round · First Prize**
+- **2026** · 17th Lanqiao Cup · Embedded Design and Development, Undergraduate Division · **Heilongjiang Round · First Prize**
+- **2025** · 16th Lanqiao Cup · C/C++ Programming, University Group B · **Heilongjiang Round · Second Prize**
