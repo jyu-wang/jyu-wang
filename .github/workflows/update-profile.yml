@@ -1,0 +1,73 @@
+name: Verify Profile Assets & Seed Fallback
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/profile.json"
+      - "scripts/generate-profile.mjs"
+      - "README.md"
+      - "assets/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: output-branch-publish
+  cancel-in-progress: false
+
+jobs:
+  verify-and-seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify README & static SVGs match data/profile.json and SVG security rules
+        run: node scripts/generate-profile.mjs --live --check
+
+      - name: Seed output branch fallback only if missing valid snake SVGs
+        env:
+          GH_REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads "$GH_REPO_URL" output >/dev/null 2>&1; then
+            git clone --branch output --single-branch "$GH_REPO_URL" /tmp/output-branch
+          else
+            git init /tmp/output-branch
+            git -C /tmp/output-branch checkout --orphan output
+          fi
+
+          cd /tmp/output-branch
+          needs_seed=0
+          for f in github-snake-dark.svg github-snake-light.svg; do
+            if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
+              needs_seed=1
+            fi
+          done
+
+          if [ "$needs_seed" -eq 0 ]; then
+            echo "output branch already contains valid snake SVGs; leaving untouched."
+            exit 0
+          fi
+
+          cp "${GITHUB_WORKSPACE}/assets/generated/github-snake-dark.svg" .
+          cp "${GITHUB_WORKSPACE}/assets/generated/github-snake-light.svg" .
+          git add github-snake-dark.svg github-snake-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: seed fallback contribution snake SVGs"
+            git push "$GH_REPO_URL" HEAD:output
+          fi

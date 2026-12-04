@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "scheme": "interactive-tech",
+  "dynamicAssetBase": "assets/generated",
+  "liveOutputBase": "https://raw.githubusercontent.com/jyu-wang/jyu-wang/output",
+  "identity": {
+    "username": "jyu-wang",
+    "nameUpper": "JINGYU WANG",
+    "nameDisplay": "Jingyu Wang",
+    "nameZh": "王景钰",
+    "headline": "Edge Intelligence & Intelligent Systems",
+    "subheadline": "Building at the intersection of AI, hardware, and real-world systems.",
+    "affiliation": "Harbin University of Science and Technology",
+    "major": "Internet of Things Engineering",
+    "period": "Undergraduate, 2024–2028 (expected)",
+    "about": "I'm an undergraduate student majoring in Internet of Things Engineering at Harbin University of Science and Technology (2024–2028, expected). My interests include edge intelligence, embedded systems, and hardware–software co-design. I enjoy connecting AI algorithms with real-world engineering systems, especially on resource-constrained devices."
+  },
+  "portals": {
+    "academic": {
+      "label": "Academic Homepage",
+      "sublabel": "Minimalist · Papers & CV",
+      "url": "https://jyu-wang.github.io/",
+      "zhUrl": "https://jyu-wang.github.io/zh/"
+    },
+    "interactive": {
+      "label": "Interactive Portfolio",
+      "sublabel": "3D Keyboard Portfolio",
+      "url": "https://jyu-wang.github.io/interactive/",
+      "zhUrl": "https://jyu-wang.github.io/interactive/zh/"
+    },
+    "email": {
+      "label": "Email",
+      "sublabel": "jingyuWang2026@outlook.com",
+      "address": "jingyuWang2026@outlook.com",
+      "url": "mailto:jingyuWang2026@outlook.com"
+    }
+  },
+  "researchInterests": [
+    {
+      "title": "Edge AI & Efficient Inference",
+      "short": "Quantization · NPU",
+      "icon": "inference"
+    },
+    {
+      "title": "Embedded & Intelligent Systems",
+      "short": "RTOS · ESP32 · Linux",
+      "icon": "embedded"
+    },
+    {
+      "title": "Hardware–Software Co-Design",
+      "short": "FPGA–ARM · PCIe",
+      "icon": "codesign"
+    },
+    {
+      "title": "Computer Vision",
+      "short": "Multi-Task · Video",
+      "icon": "vision"
+    }
+  ],
+  "featuredProjects": [
+    {
+      "id": "adas",
+      "title": "Edge Intelligence & ADAS",
+      "badge": "National 2nd Prize · FPGA Track",
+      "summary": "Heterogeneous FPGA–ARM driving perception; led RK3566 multi-task inference, INT8 quantization, and PCIe host software.",
+      "tags": ["RK3566", "RKNN", "FPGA–ARM", "Qt"],
+      "url": "https://jyu-wang.github.io/#projects",
+      "linkLabel": "Project Overview",
+      "iconType": "adas"
+    },
+    {
+      "id": "huishu",
+      "title": "HuiShu (慧枢) Eldercare IoT",
+      "badge": "2× National 1st Prize",
+      "summary": "Multimodal smart eldercare AIoT system; led ESP32-S3 wearable/sensor firmware, MQTT/MCP bridge, and edge integration.",
+      "tags": ["ESP32-S3", "C++", "MQTT", "MCP"],
+      "url": "https://github.com/jyu-wang/huishu-eldercare",
+      "linkLabel": "jyu-wang/huishu-eldercare",
+      "iconType": "huishu"
+    },
+    {
+      "id": "polling",
+      "title": "Edge AI Multi-Stream Scheduling",
+      "badge": "27.3 / 28 FPS · Benchmark",
+      "summary": "Reproducible four-camera RK3566 video polling benchmark evaluating weighted round-robin throughput and freshness.",
+      "tags": ["Python", "RK3566", "Edge AI", "WRR"],
+      "url": "https://github.com/jyu-wang/four-stream-polling-research",
+      "linkLabel": "jyu-wang/four-stream-polling-research",
+      "iconType": "polling"
+    },
+    {
+      "id": "portfolio",
+      "title": "Personal Dual-Mode Portfolio",
+      "badge": "Academic + 3D Keyboard",
+      "summary": "Minimalist bilingual academic homepage paired with a WebGL 3D mechanical keyboard interactive portfolio.",
+      "tags": ["Astro", "Next.js", "Three.js", "EN/中文"],
+      "url": "https://github.com/jyu-wang/jyu-wang.github.io",
+      "linkLabel": "jyu-wang/jyu-wang.github.io",
+      "iconType": "portfolio"
+    }
+  ],
+  "moreOpenSource": [
+    {
+      "name": "xiaozhi-esp32-eldercare-assistant",
+      "url": "https://github.com/jyu-wang/xiaozhi-esp32-eldercare-assistant",
+      "summary": "ESP32-S3 edge voice interaction & sensor extension for home eldercare."
+    },
+    {
+      "name": "office-ai-switch",
+      "url": "https://github.com/jyu-wang/office-ai-switch",
+      "summary": "Lightweight local gateway switcher for Office AI add-ins and Anthropic-compatible endpoints."
+    }
+  ],
+  "techStack": {
+    "categories": [
+      {
+        "title": "Languages & Systems",
+        "items": [
+          { "label": "Python", "icon": "python" },
+          { "label": "C++", "icon": "cplusplus" },
+          { "label": "C", "icon": "c" },
+          { "label": "Linux", "icon": "linux" },
+          { "label": "Git", "icon": "git" },
+          { "label": "CMake", "icon": "cmake" }
+        ]
+      },
+      {
+        "title": "AI & Model Deployment",
+        "items": [
+          { "label": "PyTorch", "icon": "pytorch" },
+          { "label": "OpenCV", "icon": "opencv" },
+          { "label": "ONNX", "icon": "onnx" },
+          { "label": "NVIDIA GPU", "icon": "nvidia" },
+          { "label": "RKNN", "icon": null },
+          { "label": "Ascend CANN", "icon": null }
+        ]
+      },
+      {
+        "title": "Embedded & Engineering",
+        "items": [
+          { "label": "FPGA", "icon": null },
+          { "label": "Rockchip", "icon": null },
+          { "label": "ESP32", "icon": "espressif" },
+          { "label": "Raspberry Pi", "icon": "raspberrypi" },
+          { "label": "Qt", "icon": "qt" },
+          { "label": "MQTT", "icon": "mqtt" }
+        ]
+      }
+    ],
+    "aiWorkflowTools": {
+      "title": "AI Workflow Tools",
+      "items": [
+        { "label": "ChatGPT", "icon": "chatgpt" },
+        { "label": "Claude", "icon": "claude" },
+        { "label": "Codex", "icon": null }
+      ]
+    }
+  },
+  "honors": [
+    {
+      "year": "2026",
+      "award": "National First Prize",
+      "competition": "National Undergraduate IoT Design Competition",
+      "note": "Team Lead · HuiShu",
+      "tier": "first"
+    },
+    {
+      "year": "2026",
+      "award": "2× National First Prize",
+      "competition": "28th China Robot and Artificial Intelligence Competition",
+      "note": "Smart Home Appliances Innovation & AI Innovation",
+      "tier": "first"
+    },
+    {
+      "year": "2026",
+      "award": "National Second Prize",
+      "competition": "9th National Embedded Chip & System Design Competition",
+      "note": "FPGA Innovation Design Track",
+      "tier": "second"
+    },
+    {
+      "year": "2026",
+      "award": "National Second Prize",
+      "competition": "China Undergraduate Mathematical Contest in Modeling (CUMCM)",
+      "note": "Undergraduate Division",
+      "tier": "second"
+    }
+  ],
+  "honorsFootnote": "Also awarded Provincial First Prizes in the 17th Lanqiao Cup (Embedded Systems) and 12th National Undergraduate Statistical Modeling Competition. Full honors on the Academic Homepage.",
+  "footer": "Always building something new."
+}
