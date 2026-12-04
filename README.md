@@ -57,7 +57,7 @@ I'm an undergraduate student majoring in Internet of Things Engineering at Harbi
 ### Contribution Graph
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/github-snake-light.svg"><img alt="GitHub Contribution Snake Animation" src="assets/generated/github-snake-dark.svg" width="848"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jyu-wang/jyu-wang/output/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jyu-wang/jyu-wang/output/github-snake-light.svg"><img alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/jyu-wang/jyu-wang/output/github-snake-dark.svg" width="848"></picture>
 </p>
 
 <p align="center">
