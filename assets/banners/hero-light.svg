@@ -1,117 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Jingyu Wang — Edge Intelligence &amp; Intelligent Systems">
-  <defs>
-    <linearGradient id="heroBgInt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="#e8eef9"/>
-    </linearGradient>
-    <linearGradient id="brandBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="52%" stop-color="#4f46e5"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
-    </linearGradient>
-    <radialGradient id="clusterGlow" cx="79%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.14"/>
-      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dotMatrix" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#4f46e5" fill-opacity="0.14"/>
-    </pattern>
-    <style>
-      @keyframes streamFlow {
-        0% { stroke-dashoffset: 240; }
-        100% { stroke-dashoffset: 0; }
-      }
-      @keyframes ledGlow {
-        0%, 100% { opacity: 0.45; }
-        50% { opacity: 1; }
-      }
-      @keyframes cursorBlink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0.15; }
-      }
-      .dataStream { stroke-dasharray: 32 208; animation: streamFlow 4s linear infinite; }
-      .dataStream2 { stroke-dasharray: 24 216; animation: streamFlow 5.2s linear infinite reverse; }
-      .ledPulse { animation: ledGlow 2.8s ease-in-out infinite; }
-      .cursor { animation: cursorBlink 1.3s step-end infinite; }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="848" height="146" viewBox="0 0 848 146" role="img" aria-label="Jingyu Wang — Edge Intelligence &amp; Intelligent Systems">
+  <style>
+    @keyframes sweep { 0% { transform: translateX(-180px); opacity: 0; } 25% { opacity: 0.7; } 75% { opacity: 0.7; } 100% { transform: translateX(860px); opacity: 0; } }
+    .pulseLine { animation: sweep 7.5s ease-in-out infinite; }
+  </style>
+  <text x="0" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#6e7781">HARBIN UNIVERSITY OF SCIENCE AND TECHNOLOGY · IOT ENGINEERING</text>
+  <text x="0" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="750" letter-spacing="-0.8" fill="#1f2328">Jingyu Wang</text>
+  <text x="848" y="74" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e7781">王景钰</text>
 
-  <rect x="1" y="1" width="1198" height="268" rx="18" fill="url(#heroBgInt)" stroke="#cbd5e1" stroke-width="1.6"/>
-  <rect x="1" y="1" width="1198" height="268" rx="18" fill="url(#dotMatrix)"/>
-  <rect x="1" y="1" width="1198" height="268" rx="18" fill="url(#clusterGlow)"/>
-  <rect x="2" y="2" width="1196" height="4" rx="2" fill="url(#brandBeam)"/>
+  <line x1="0" y1="98" x2="848" y2="98" stroke="#d8dee4" stroke-width="1"/>
+  <rect x="0" y="97.2" width="120" height="1.6" fill="#0969da" class="pulseLine"/>
 
-  <path d="M 54 224 L 642 224 L 672 198 L 745 198" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-  <path d="M 54 224 L 642 224 L 672 198 L 745 198" fill="none" stroke="url(#brandBeam)" stroke-width="2" class="dataStream"/>
-  <path d="M 685 68 L 716 68 L 736 88 L 760 88" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-  <path d="M 685 68 L 716 68 L 736 88 L 760 88" fill="none" stroke="#0284c7" stroke-width="2" class="dataStream2"/>
-
-  <!-- Left Identity Block -->
-  <g transform="translate(56, 36)">
-    <rect x="0" y="0" width="238" height="24" rx="6" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
-    <circle cx="14" cy="12" r="3.4" fill="#059669" class="ledPulse"/>
-    <text x="26" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#4338ca">PORTFOLIO // HARDWARE × AI</text>
-
-    <text x="0" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="1.4" fill="#0f172a">JINGYU WANG</text>
-    <rect x="392" y="45" width="88" height="31" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.1"/>
-    <text x="436" y="65.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#3730a3">王景钰</text>
-
-    <text x="0" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22.5" font-weight="700" fill="url(#brandBeam)">Edge Intelligence &amp; Intelligent Systems</text>
-    <text x="0" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#334155">Building at the intersection of AI, hardware, and real-world systems.</text>
-
-    <g transform="translate(0, 170)">
-      <rect x="0" y="0" width="576" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
-      <text x="14" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0284c7">$&gt;</text>
-      <text x="38" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">HUST · IoT Engineering (2024–2028) · Edge Vision · Co-Design</text>
-      <rect x="524" y="10" width="8" height="12" rx="1" fill="#0284c7" class="cursor"/>
-    </g>
-  </g>
-
-  <!-- Right 3D Keycap Hardware Cluster -->
-  <g transform="translate(756, 30)">
-    <rect x="0" y="0" width="388" height="208" rx="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
-    <rect x="10" y="10" width="368" height="188" rx="12" fill="#f4f7fb" stroke="#cbd5e1" stroke-width="1"/>
-    <circle cx="28" cy="26" r="3.8" fill="#0284c7"/>
-    <circle cx="42" cy="26" r="3.8" fill="#4f46e5"/>
-    <circle cx="56" cy="26" r="3.8" fill="#7c3aed"/>
-    <text x="358" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#64748b">4-KEY CLUSTER // JYU-WANG</text>
-
-    <g transform="translate(24, 44)">
-      <rect x="0" y="5" width="162" height="64" rx="11" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="2" y="2" width="158" height="60" rx="10" fill="none" stroke="#0284c7" stroke-width="1.4" opacity="0.55"/>
-      <rect x="3" y="0" width="156" height="59" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
-      <rect x="7" y="4" width="148" height="50" rx="6" fill="#f4f7fb" opacity="0.55"/>
-      <circle cx="148" cy="12" r="2.8" fill="#0284c7" class="ledPulse"/>
-      <text x="14" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="800" fill="#0f172a">AI</text>
-      <text x="14" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b">Edge Inference</text>
-    </g>
-    <g transform="translate(202, 44)">
-      <rect x="0" y="5" width="162" height="64" rx="11" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="2" y="2" width="158" height="60" rx="10" fill="none" stroke="#4f46e5" stroke-width="1.4" opacity="0.55"/>
-      <rect x="3" y="0" width="156" height="59" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
-      <rect x="7" y="4" width="148" height="50" rx="6" fill="#f4f7fb" opacity="0.55"/>
-      <circle cx="148" cy="12" r="2.8" fill="#4f46e5" class="ledPulse"/>
-      <text x="14" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="800" fill="#0f172a">FPGA</text>
-      <text x="14" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b">Hardware RTL</text>
-    </g>
-    <g transform="translate(24, 120)">
-      <rect x="0" y="5" width="162" height="64" rx="11" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="2" y="2" width="158" height="60" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.55"/>
-      <rect x="3" y="0" width="156" height="59" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
-      <rect x="7" y="4" width="148" height="50" rx="6" fill="#f4f7fb" opacity="0.55"/>
-      <circle cx="148" cy="12" r="2.8" fill="#7c3aed" class="ledPulse"/>
-      <text x="14" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="800" fill="#0f172a">NPU</text>
-      <text x="14" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b">INT8 · RKNN/CANN</text>
-    </g>
-    <g transform="translate(202, 120)">
-      <rect x="0" y="5" width="162" height="64" rx="11" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="1.2"/>
-      <rect x="2" y="2" width="158" height="60" rx="10" fill="none" stroke="#059669" stroke-width="1.4" opacity="0.55"/>
-      <rect x="3" y="0" width="156" height="59" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
-      <rect x="7" y="4" width="148" height="50" rx="6" fill="#f4f7fb" opacity="0.55"/>
-      <circle cx="148" cy="12" r="2.8" fill="#059669" class="ledPulse"/>
-      <text x="14" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="800" fill="#0f172a">IoT</text>
-      <text x="14" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b">RTOS · Embedded</text>
-    </g>
-  </g>
+  <text x="0" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#57606a">Edge Intelligence  ·  Embedded Systems  ·  Hardware–Software Co-Design</text>
 </svg>

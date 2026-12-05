@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.1.0",
-  "scheme": "interactive-tech",
+  "schemaVersion": "2.0.0",
+  "scheme": "swiss-editorial",
   "dynamicAssetBase": "assets/generated",
   "liveOutputBase": "https://raw.githubusercontent.com/jyu-wang/jyu-wang/output",
   "identity": {
@@ -63,7 +63,12 @@
       "title": "Edge Intelligence & ADAS",
       "badge": "National 2nd Prize · FPGA Track",
       "summary": "Heterogeneous FPGA–ARM driving perception; led RK3566 multi-task inference, INT8 quantization, and PCIe host software.",
-      "tags": ["RK3566", "RKNN", "FPGA–ARM", "Qt"],
+      "tags": [
+        "RK3566",
+        "RKNN",
+        "FPGA–ARM",
+        "Qt"
+      ],
       "url": "https://jyu-wang.github.io/#projects",
       "linkLabel": "Project Overview",
       "iconType": "adas"
@@ -73,7 +78,12 @@
       "title": "HuiShu (慧枢) Eldercare IoT",
       "badge": "2× National 1st Prize",
       "summary": "Multimodal smart eldercare AIoT system; led ESP32-S3 wearable/sensor firmware, MQTT/MCP bridge, and edge integration.",
-      "tags": ["ESP32-S3", "C++", "MQTT", "MCP"],
+      "tags": [
+        "ESP32-S3",
+        "C++",
+        "MQTT",
+        "MCP"
+      ],
       "url": "https://github.com/jyu-wang/huishu-eldercare",
       "linkLabel": "jyu-wang/huishu-eldercare",
       "iconType": "huishu"
@@ -83,7 +93,12 @@
       "title": "Edge AI Multi-Stream Scheduling",
       "badge": "27.3 / 28 FPS · Benchmark",
       "summary": "Reproducible four-camera RK3566 video polling benchmark evaluating weighted round-robin throughput and freshness.",
-      "tags": ["Python", "RK3566", "Edge AI", "WRR"],
+      "tags": [
+        "Python",
+        "RK3566",
+        "Edge AI",
+        "WRR"
+      ],
       "url": "https://github.com/jyu-wang/four-stream-polling-research",
       "linkLabel": "jyu-wang/four-stream-polling-research",
       "iconType": "polling"
@@ -93,7 +108,12 @@
       "title": "Personal Dual-Mode Portfolio",
       "badge": "Academic + 3D Keyboard",
       "summary": "Minimalist bilingual academic homepage paired with a WebGL 3D mechanical keyboard interactive portfolio.",
-      "tags": ["Astro", "Next.js", "Three.js", "EN/中文"],
+      "tags": [
+        "Astro",
+        "Next.js",
+        "Three.js",
+        "EN/中文"
+      ],
       "url": "https://github.com/jyu-wang/jyu-wang.github.io",
       "linkLabel": "jyu-wang/jyu-wang.github.io",
       "iconType": "portfolio"
@@ -116,43 +136,106 @@
       {
         "title": "Languages & Systems",
         "items": [
-          { "label": "Python", "icon": "python" },
-          { "label": "C++", "icon": "cplusplus" },
-          { "label": "C", "icon": "c" },
-          { "label": "Linux", "icon": "linux" },
-          { "label": "Git", "icon": "git" },
-          { "label": "CMake", "icon": "cmake" }
+          {
+            "label": "Python",
+            "icon": "python"
+          },
+          {
+            "label": "C++",
+            "icon": "cplusplus"
+          },
+          {
+            "label": "C",
+            "icon": "c"
+          },
+          {
+            "label": "Linux",
+            "icon": "linux"
+          },
+          {
+            "label": "Git",
+            "icon": "git"
+          },
+          {
+            "label": "CMake",
+            "icon": "cmake"
+          }
         ]
       },
       {
         "title": "AI & Model Deployment",
         "items": [
-          { "label": "PyTorch", "icon": "pytorch" },
-          { "label": "OpenCV", "icon": "opencv" },
-          { "label": "ONNX", "icon": "onnx" },
-          { "label": "NVIDIA GPU", "icon": "nvidia" },
-          { "label": "RKNN", "icon": null },
-          { "label": "Ascend CANN", "icon": null }
+          {
+            "label": "PyTorch",
+            "icon": "pytorch"
+          },
+          {
+            "label": "OpenCV",
+            "icon": "opencv"
+          },
+          {
+            "label": "ONNX",
+            "icon": "onnx"
+          },
+          {
+            "label": "NVIDIA GPU",
+            "icon": "nvidia"
+          },
+          {
+            "label": "RKNN",
+            "icon": null
+          },
+          {
+            "label": "Ascend CANN",
+            "icon": null
+          }
         ]
       },
       {
         "title": "Embedded & Engineering",
         "items": [
-          { "label": "FPGA", "icon": null },
-          { "label": "Rockchip", "icon": null },
-          { "label": "ESP32", "icon": "espressif" },
-          { "label": "Raspberry Pi", "icon": "raspberrypi" },
-          { "label": "Qt", "icon": "qt" },
-          { "label": "MQTT", "icon": "mqtt" }
+          {
+            "label": "FPGA",
+            "icon": null
+          },
+          {
+            "label": "Rockchip",
+            "icon": null
+          },
+          {
+            "label": "ESP32",
+            "icon": "espressif"
+          },
+          {
+            "label": "Raspberry Pi",
+            "icon": "raspberrypi"
+          },
+          {
+            "label": "Qt",
+            "icon": "qt"
+          },
+          {
+            "label": "MQTT",
+            "icon": "mqtt"
+          }
         ]
       }
     ],
     "aiWorkflowTools": {
       "title": "AI Workflow Tools",
       "items": [
-        { "label": "ChatGPT", "icon": "chatgpt" },
-        { "label": "Claude", "icon": "claude" },
-        { "label": "Codex", "icon": null }
+        {
+          "label": "ChatGPT",
+          "icon": "chatgpt"
+        },
+        {
+          "label": "Claude",
+          "icon": "claude"
+        },
+        {
+          "label": "Codex",
+          "icon": null
+        }
       ]
     }
   },
